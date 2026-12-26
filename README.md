@@ -1,8 +1,18 @@
 # Agent Cortex
 
-An MCP server for persistent AI agent learnings. Captures patterns, conventions, and mistakes discovered during development work — PR reviews, debugging sessions, architectural decisions — and makes them retrievable by semantic search or codebase area.
+**A reviewer spots a mistake on Tuesday. How does the next coding agent hear about it on Friday?**
 
-Unlike Open Brain (which captures human thoughts), Agent Cortex is the agent's institutional knowledge that survives context switches, session boundaries, and compaction cycles.
+Agent Cortex saves lessons from reviews, debugging and design decisions. Before starting a related task, an agent can ask for a short briefing. The server finds relevant notes by meaning and returns up to five pointers to investigate.
+
+## One review, two tasks
+
+Imagine a team learns that its billing exports must use the customer’s local date. An agent saves the rule with a link to the decision. Days later, a different agent asks about time zones while working on invoices. A semantic search can surface the billing rule even though the wording differs.
+
+The team can reinforce a useful rule, retire one that has expired or link a new decision to the one it replaces. The source document remains the place to check the details.
+
+## Data flow
+
+The MCP server runs over standard input and output. It stores records in Supabase, sends text to OpenAI for embeddings and uses AWS Bedrock for metadata extraction. Check what your project permits before capturing private review material.
 
 ## Relationship to File-Backed Memory
 
